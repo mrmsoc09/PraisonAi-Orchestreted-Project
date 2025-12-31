@@ -1,0 +1,32 @@
+version: 1
+
+tools:
+  aggregate_subdomains:
+    description: Consolidate subdomain discovery outputs into recon/{target}_subdomains.txt.
+    command: |
+      mkdir -p recon
+      cat \
+        recon/{target}_subfinder.txt \
+        recon/{target}_assetfinder.txt \
+        recon/{target}_amass.txt \
+        recon/{target}_findomain.txt \
+        recon/{target}_subdomains.txt \
+        2>/dev/null \
+        | sed '/^$/d' \
+        | sort -u \
+        > recon/{target}_subdomains.txt
+
+  aggregate_urls:
+    description: Consolidate URL discovery outputs into recon/{target}_urls.txt.
+    command: |
+      mkdir -p recon
+      cat \
+        recon/{target}_gau.txt \
+        recon/{target}_waybackurls.txt \
+        recon/{target}_hakrawler.txt \
+        recon/{target}_katana.txt \
+        recon/{target}_urls.txt \
+        2>/dev/null \
+        | sed '/^$/d' \
+        | sort -u \
+        > recon/{target}_urls.txt
